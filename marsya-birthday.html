@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Marsya! 🎂</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink: #FF6B9D;
+    --yellow: #FFE66D;
+    --mint: #4ECDC4;
+    --purple: #C77DFF;
+    --coral: #FF8B64;
+    --bg: #FFF5F9;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    font-family: 'Nunito', sans-serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    position: fixed;
+    width: 24px; height: 24px;
+    background: var(--pink);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s ease, width 0.2s, height 0.2s;
+    mix-blend-mode: multiply;
+  }
+
+  /* Floating background dots */
+  .bg-dots {
+    position: fixed; top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .dot {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.15;
+    animation: floatDot linear infinite;
+  }
+
+  @keyframes floatDot {
+    0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.15; }
+    90% { opacity: 0.15; }
+    100% { transform: translateY(-10vh) rotate(720deg); opacity: 0; }
+  }
+
+  /* CONFETTI */
+  .confetti-piece {
+    position: fixed;
+    width: 10px; height: 14px;
+    top: -20px;
+    pointer-events: none;
+    z-index: 9000;
+    animation: confettiFall linear forwards;
+    border-radius: 2px;
+  }
+  @keyframes confettiFall {
+    0% { transform: translateY(0) rotate(0deg) translateX(0); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(720deg) translateX(var(--drift)); opacity: 0; }
+  }
+
+  /* MAIN */
+  main {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+  }
+
+  /* HERO */
+  .hero {
+    text-align: center;
+    margin-bottom: 50px;
+    animation: bounceIn 0.8s cubic-bezier(.68,-.55,.27,1.55) both;
+  }
+  @keyframes bounceIn {
+    0% { transform: scale(0); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  .cake-container {
+    font-size: 100px;
+    display: inline-block;
+    animation: wiggle 2s ease-in-out infinite;
+    cursor: pointer;
+    filter: drop-shadow(0 8px 20px rgba(255,107,157,0.4));
+  }
+  @keyframes wiggle {
+    0%,100% { transform: rotate(-5deg) scale(1); }
+    50% { transform: rotate(5deg) scale(1.05); }
+  }
+  .cake-container:hover {
+    animation: spin 0.5s ease;
+  }
+  @keyframes spin {
+    0% { transform: rotate(0deg) scale(1); }
+    50% { transform: rotate(180deg) scale(1.3); }
+    100% { transform: rotate(360deg) scale(1); }
+  }
+
+  h1 {
+    font-family: 'Pacifico', cursive;
+    font-size: clamp(2.5rem, 8vw, 5rem);
+    background: linear-gradient(135deg, var(--pink), var(--purple), var(--coral));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.2;
+    margin: 10px 0;
+    text-shadow: none;
+    filter: drop-shadow(0 4px 8px rgba(199,125,255,0.3));
+  }
+
+  .subtitle {
+    font-size: clamp(1rem, 3vw, 1.4rem);
+    color: #888;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  /* CARDS */
+  .cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    justify-content: center;
+    max-width: 1000px;
+    width: 100%;
+    margin-bottom: 50px;
+  }
+
+  .card {
+    background: white;
+    border-radius: 24px;
+    padding: 30px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+    flex: 1 1 280px;
+    max-width: 320px;
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative;
+    overflow: hidden;
+    animation: slideUp 0.6s ease both;
+  }
+  .card:nth-child(1) { animation-delay: 0.2s; }
+  .card:nth-child(2) { animation-delay: 0.4s; }
+  .card:nth-child(3) { animation-delay: 0.6s; }
+
+  @keyframes slideUp {
+    from { transform: translateY(50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 5px;
+  }
+  .card:nth-child(1)::before { background: linear-gradient(90deg, var(--pink), var(--yellow)); }
+  .card:nth-child(2)::before { background: linear-gradient(90deg, var(--mint), var(--purple)); }
+  .card:nth-child(3)::before { background: linear-gradient(90deg, var(--coral), var(--pink)); }
+
+  .card:hover {
+    transform: translateY(-10px) rotate(1deg);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+  }
+
+  .card-emoji { font-size: 48px; margin-bottom: 12px; display: block; }
+  .card h3 { font-size: 1.3rem; font-weight: 900; color: #333; margin-bottom: 8px; }
+  .card p { color: #777; line-height: 1.6; font-size: 0.95rem; }
+
+  /* WISHES SECTION */
+  .wishes-section {
+    background: white;
+    border-radius: 32px;
+    padding: 40px;
+    max-width: 600px;
+    width: 100%;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+    text-align: center;
+    margin-bottom: 40px;
+    animation: slideUp 0.6s 0.8s ease both;
+  }
+
+  .wishes-section h2 {
+    font-family: 'Pacifico', cursive;
+    font-size: 1.8rem;
+    color: var(--pink);
+    margin-bottom: 20px;
+  }
+
+  .wish-text {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: #555;
+    font-weight: 700;
+    background: linear-gradient(135deg, #FFF5F9, #F5F0FF);
+    padding: 20px;
+    border-radius: 16px;
+    border-left: 4px solid var(--pink);
+    margin-bottom: 24px;
+    text-align: left;
+  }
+
+  /* ASMAUL HUSNA GAME */
+  .asmaul-section {
+    background: linear-gradient(135deg, #1a472a, #2d6a4f);
+    border-radius: 32px;
+    padding: 40px;
+    max-width: 600px;
+    width: 100%;
+    text-align: center;
+    margin-bottom: 40px;
+    animation: slideUp 0.6s 1s ease both;
+    position: relative;
+    overflow: hidden;
+  }
+  .asmaul-section::before {
+    content: '☪';
+    position: absolute;
+    font-size: 200px;
+    opacity: 0.05;
+    top: -40px; right: -20px;
+    color: white;
+  }
+  .asmaul-section h2 { font-family: 'Pacifico', cursive; color: #FFE66D; font-size: 1.6rem; margin-bottom: 6px; }
+  .asmaul-section > p { color: rgba(255,255,255,0.75); margin-bottom: 20px; font-size: 0.95rem; }
+  .asmaul-card {
+    background: rgba(255,255,255,0.1);
+    border-radius: 20px;
+    padding: 30px 20px;
+    margin-bottom: 20px;
+    cursor: pointer;
+    transition: all 0.3s;
+    border: 2px solid rgba(255,255,255,0.15);
+  }
+  .asmaul-card:hover { background: rgba(255,255,255,0.18); transform: scale(1.02); }
+  .asmaul-arabic { font-size: 2.8rem; color: #FFE66D; font-weight: 900; margin-bottom: 8px; letter-spacing: 2px; line-height: 1.3; direction: rtl; }
+  .asmaul-name { color: white; font-size: 1.2rem; font-weight: 900; margin-bottom: 4px; }
+  .asmaul-meaning { color: rgba(255,255,255,0.7); font-size: 0.9rem; font-weight: 700; margin-bottom: 12px; }
+  .asmaul-doa { background: rgba(255,230,109,0.15); border-radius: 12px; padding: 12px 16px; color: #FFE66D; font-size: 0.9rem; font-weight: 700; line-height: 1.6; display: none; }
+  .asmaul-card.revealed .asmaul-doa { display: block; animation: fadeIn 0.4s ease; }
+  .asmaul-card.revealed { background: rgba(255,255,255,0.15); border-color: #FFE66D; }
+  .asmaul-hint { color: rgba(255,255,255,0.5); font-size: 0.85rem; font-style: italic; }
+  .asmaul-progress { color: #FFE66D; font-weight: 900; font-size: 1rem; margin-bottom: 16px; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ZIKIR COUNTER */
+  .zikir-section {
+    background: white;
+    border-radius: 32px;
+    padding: 40px;
+    max-width: 600px;
+    width: 100%;
+    text-align: center;
+    margin-bottom: 40px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+    animation: slideUp 0.6s 1.1s ease both;
+    position: relative;
+    overflow: hidden;
+  }
+  .zikir-section::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 5px; background: linear-gradient(90deg, #1a472a, #FFE66D, #2d6a4f); }
+  .zikir-section h2 { font-family: 'Pacifico', cursive; color: #1a472a; font-size: 1.6rem; margin-bottom: 6px; }
+  .zikir-section > p { color: #999; font-weight: 700; margin-bottom: 24px; font-size: 0.95rem; }
+  .zikir-tabs { display: flex; gap: 8px; justify-content: center; margin-bottom: 24px; flex-wrap: wrap; }
+  .zikir-tab { background: #f0f0f0; border: none; border-radius: 50px; padding: 8px 18px; font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 0.85rem; cursor: pointer; color: #666; transition: all 0.2s; }
+  .zikir-tab.active { background: #1a472a; color: white; }
+  .zikir-arabic { font-size: 2rem; color: #1a472a; font-weight: 900; margin-bottom: 6px; direction: rtl; line-height: 1.5; }
+  .zikir-latin { color: #888; font-style: italic; font-size: 0.95rem; margin-bottom: 4px; font-weight: 700; }
+  .zikir-arti { color: #555; font-size: 0.9rem; font-weight: 700; margin-bottom: 24px; }
+  .counter-circle { width: 140px; height: 140px; border-radius: 50%; background: linear-gradient(135deg, #1a472a, #2d6a4f); margin: 0 auto 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; transition: transform 0.1s, box-shadow 0.2s; box-shadow: 0 8px 30px rgba(26,71,42,0.3); user-select: none; }
+  .counter-circle:hover { box-shadow: 0 12px 40px rgba(26,71,42,0.4); }
+  .counter-circle:active { transform: scale(0.94); }
+  .counter-circle.pulse { animation: counterPulse 0.2s ease; }
+  @keyframes counterPulse { 0% { transform: scale(1); } 50% { transform: scale(1.08); } 100% { transform: scale(1); } }
+  .counter-num { font-size: 3rem; font-weight: 900; color: #FFE66D; line-height: 1; }
+  .counter-label { font-size: 0.75rem; color: rgba(255,255,255,0.7); font-weight: 700; }
+  .counter-target { color: #1a472a; font-weight: 900; font-size: 1rem; margin-bottom: 12px; }
+  .progress-bar-wrap { background: #f0f0f0; border-radius: 50px; height: 10px; margin: 0 auto 16px; max-width: 300px; overflow: hidden; }
+  .progress-bar-fill { height: 100%; background: linear-gradient(90deg, #1a472a, #52b788); border-radius: 50px; transition: width 0.3s ease; }
+  .zikir-actions { display: flex; gap: 10px; justify-content: center; }
+  .btn-sm { background: #f0f0f0; border: none; border-radius: 50px; padding: 10px 20px; font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 0.85rem; cursor: pointer; color: #555; transition: all 0.2s; }
+  .btn-sm:hover { background: #e0e0e0; }
+  .complete-msg { color: #1a472a; font-weight: 900; font-size: 1.1rem; margin-top: 12px; display: none; animation: bounceIn 0.5s cubic-bezier(.68,-.55,.27,1.55); }
+  .complete-msg.show { display: block; }
+
+  .btn {
+    background: var(--yellow);
+    color: #333;
+    border: none;
+    padding: 14px 32px;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 900;
+    font-family: 'Nunito', sans-serif;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  }
+  .btn:hover { transform: scale(1.05) translateY(-2px); box-shadow: 0 8px 25px rgba(0,0,0,0.3); }
+  .btn:active { transform: scale(0.97); }
+
+  /* CANDLE/DOA SECTION */
+  .candle-section {
+    background: linear-gradient(135deg, var(--yellow), var(--coral));
+    border-radius: 32px;
+    padding: 40px;
+    max-width: 600px;
+    width: 100%;
+    text-align: center;
+    margin-bottom: 40px;
+    animation: slideUp 0.6s 1.4s ease both;
+  }
+
+  .candle-section h2 {
+    font-family: 'Pacifico', cursive;
+    color: white;
+    font-size: 1.6rem;
+    margin-bottom: 8px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  }
+  .candle-section p { color: rgba(255,255,255,0.9); margin-bottom: 20px; font-weight: 700; }
+
+  .candles-row {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+
+  .candle-btn {
+    background: none;
+    border: none;
+    font-size: 48px;
+    cursor: pointer;
+    transition: transform 0.3s;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2));
+    animation: candleFlicker 1s ease-in-out infinite;
+  }
+  .candle-btn:nth-child(even) { animation-delay: 0.5s; }
+  .candle-btn.blown { filter: none; animation: none; }
+
+  @keyframes candleFlicker {
+    0%,100% { transform: scale(1) rotate(-2deg); }
+    50% { transform: scale(1.05) rotate(2deg); }
+  }
+
+  .candle-msg {
+    font-size: 1.2rem;
+    font-weight: 900;
+    color: white;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    min-height: 30px;
+    transition: all 0.3s;
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 30px;
+    color: #bbb;
+    font-weight: 700;
+    font-size: 0.9rem;
+    animation: slideUp 0.6s 1.6s ease both;
+  }
+
+  footer span { color: var(--pink); font-size: 1.2rem; }
+
+  /* CELEBRATION OVERLAY */
+  .celebrate-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.7);
+    z-index: 8000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+  }
+  .celebrate-overlay.show { opacity: 1; pointer-events: all; }
+  .celebrate-box {
+    background: white;
+    border-radius: 32px;
+    padding: 50px;
+    text-align: center;
+    max-width: 400px;
+    animation: bounceIn 0.5s cubic-bezier(.68,-.55,.27,1.55);
+  }
+  .celebrate-box .big-emoji { font-size: 80px; display: block; margin-bottom: 16px; }
+  .celebrate-box h3 {
+    font-family: 'Pacifico', cursive;
+    font-size: 1.8rem;
+    color: var(--pink);
+    margin-bottom: 10px;
+  }
+  .celebrate-box p { color: #666; margin-bottom: 24px; font-weight: 700; }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    .cake-container { font-size: 70px; }
+    .card { max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="bg-dots" id="bgDots"></div>
+
+<div class="celebrate-overlay" id="celebrateOverlay">
+  <div class="celebrate-box">
+    <span class="big-emoji">🎊</span>
+    <h3>Aamiin Ya Rabbal 'Aalamiin! 🤲</h3>
+    <p>Semua doa sudah dibuka dan diaminkan!<br>Barakallahu fi umrik Marsya! 🌙</p>
+    <button class="btn" onclick="closeCelebrate()">Makasih! 🥰</button>
+  </div>
+</div>
+
+<main>
+  <!-- HERO -->
+  <div class="hero">
+    <div class="cake-container" onclick="explodeConfetti()" title="Klik aku!">🎂</div>
+    <h1>Happy Birthday<br>Marsya!</h1>
+    <p class="subtitle">✨ Marsya Aulia Anggita ✨</p>
+  </div>
+
+  <!-- CARDS -->
+  <div class="cards">
+    <div class="card">
+      <span class="card-emoji">🌙</span>
+      <h3>Barakallahu fi Umrik</h3>
+      <p>Semoga Allah memberkahi umurmu. Bertambahnya usia adalah pengingat untuk semakin dekat kepada-Nya.</p>
+    </div>
+    <div class="card">
+      <span class="card-emoji">🤲</span>
+      <h3>Wanita Sholihah</h3>
+      <p>Semoga Allah menjagamu, memudahkan urusanmu, dan menjadikanmu wanita sholihah yang dicintai-Nya.</p>
+    </div>
+    <div class="card">
+      <span class="card-emoji">🌸</span>
+      <h3>Penuh Keberkahan</h3>
+      <p>Semoga setiap hari yang kamu lalui dipenuhi keberkahan, ketenangan, dan ridha Allah SWT. Aamiin!</p>
+    </div>
+  </div>
+
+  <!-- WISHES -->
+  <div class="wishes-section">
+    <h2>🤲 Ucapan & Doa</h2>
+    <div class="wish-text">
+      Assalamu'alaikum Marsya Aulia Anggita,<br><br>
+      Barakallahu fi umrik. Semoga Allah senantiasa melimpahkan keberkahan, kesehatan, dan kebahagiaan di setiap langkah hidupmu. 
+      Semoga semakin bertambah usiamu, semakin bertambah pula ilmu, iman, dan amalmu. 
+      Jadilah wanita sholihah yang selalu berada dalam lindungan-Nya, dan semoga semua cita-citamu dimudahkan oleh Allah SWT. 🌸<br><br>
+      Semoga tahun ini penuh keberkahan untukmu. Aamiin ya Rabbal 'Aalamiin. 🤲
+    </div>
+    <button class="btn" onclick="explodeConfetti()" style="background: var(--pink); color: white;">
+      🎊 Lempar Konfeti!
+    </button>
+  </div>
+
+  <!-- ASMAUL HUSNA -->
+  <div class="asmaul-section">
+    <h2>✨ Asmaul Husna untuk Marsya</h2>
+    <p>Nama-nama indah Allah yang menjadi doa untukmu. Klik kartu untuk membuka maknanya!</p>
+    <div class="asmaul-progress" id="asmaulProgress">0 / 5 kartu dibuka</div>
+    <div class="asmaul-card" id="asmaulCard" onclick="revealAsmaul()">
+      <div class="asmaul-arabic" id="asmaulArabic">الرَّحْمَنُ</div>
+      <div class="asmaul-name" id="asmaulName">Ar-Rahman</div>
+      <div class="asmaul-meaning" id="asmaulMeaning">Yang Maha Pengasih</div>
+      <div class="asmaul-doa" id="asmaulDoa"></div>
+    </div>
+    <p class="asmaul-hint" id="asmaulHint">👆 Klik kartu di atas untuk membuka doa</p>
+    <div class="asmaul-nav" style="margin-top:16px;">
+      <button class="btn" onclick="nextAsmaul()" style="background:#FFE66D;color:#1a472a;font-size:0.9rem;padding:10px 24px;">Kartu Berikutnya →</button>
+    </div>
+  </div>
+
+  <!-- ZIKIR COUNTER -->
+  <div class="zikir-section">
+    <h2>📿 Tasbih Digital</h2>
+    <p>Hadiahkan zikir ini sebagai doa untuk Marsya di hari istimewanya!</p>
+    <div class="zikir-tabs" id="zikirTabs"></div>
+    <div class="zikir-arabic" id="zikirArabic">سُبْحَانَ اللّٰهِ</div>
+    <div class="zikir-latin" id="zikirLatin">Subhanallah</div>
+    <div class="zikir-arti" id="zikirArti">"Maha Suci Allah"</div>
+    <div class="counter-target" id="counterTarget">Target: 33x</div>
+    <div class="counter-circle" id="counterCircle" onclick="hitCounter()">
+      <div class="counter-num" id="counterNum">0</div>
+      <div class="counter-label">Ketuk!</div>
+    </div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-fill" id="progressFill" style="width:0%"></div>
+    </div>
+    <div class="zikir-actions">
+      <button class="btn-sm" onclick="resetCounter()">🔄 Reset</button>
+    </div>
+    <div class="complete-msg" id="completeMsg">🌟 Aamiin! Semoga sampai untuk Marsya! 🤲</div>
+  </div>
+
+  <!-- DOA SECTION -->
+  <div class="candle-section">
+    <h2>🤲 Doa untuk Marsya</h2>
+    <p>Klik setiap doa, dan aminkan dalam hatimu!</p>
+    <div class="candles-row" id="candlesRow"></div>
+    <div class="candle-msg" id="candleMsg">Klik kartu doa di bawah ini! 💖</div>
+  </div>
+
+  <footer>
+    Dibuat dengan <span>♥</span> khusus untuk Marsya Aulia Anggita<br>
+    Barakallahu fi umrik, semoga selalu dalam lindungan Allah 🌙
+  </footer>
+</main>
+
+<script>
+// ===== CURSOR =====
+const cursor = document.getElementById('cursor');
+document.addEventListener('mousemove', e => {
+  cursor.style.left = e.clientX + 'px';
+  cursor.style.top = e.clientY + 'px';
+});
+document.addEventListener('mousedown', () => {
+  cursor.style.transform = 'translate(-50%,-50%) scale(0.7)';
+});
+document.addEventListener('mouseup', () => {
+  cursor.style.transform = 'translate(-50%,-50%) scale(1)';
+});
+
+// ===== BG DOTS =====
+const bgDots = document.getElementById('bgDots');
+const colors = ['#FF6B9D','#FFE66D','#4ECDC4','#C77DFF','#FF8B64'];
+for (let i = 0; i < 20; i++) {
+  const d = document.createElement('div');
+  d.className = 'dot';
+  const size = Math.random() * 60 + 20;
+  d.style.cssText = `
+    width: ${size}px; height: ${size}px;
+    background: ${colors[Math.floor(Math.random()*colors.length)]};
+    left: ${Math.random()*100}%;
+    animation-duration: ${Math.random()*20+15}s;
+    animation-delay: ${Math.random()*15}s;
+  `;
+  bgDots.appendChild(d);
+}
+
+// ===== CONFETTI =====
+function explodeConfetti() {
+  const confettiColors = ['#FF6B9D','#FFE66D','#4ECDC4','#C77DFF','#FF8B64','#FF69B4','#87CEEB'];
+  for (let i = 0; i < 80; i++) {
+    setTimeout(() => {
+      const c = document.createElement('div');
+      c.className = 'confetti-piece';
+      const drift = (Math.random() - 0.5) * 300;
+      c.style.cssText = `
+        left: ${Math.random()*100}%;
+        background: ${confettiColors[Math.floor(Math.random()*confettiColors.length)]};
+        width: ${Math.random()*10+6}px;
+        height: ${Math.random()*14+8}px;
+        border-radius: ${Math.random() > 0.5 ? '50%' : '2px'};
+        --drift: ${drift}px;
+        animation-duration: ${Math.random()*2+2}s;
+        animation-delay: ${Math.random()*0.5}s;
+        transform: rotate(${Math.random()*360}deg);
+      `;
+      document.body.appendChild(c);
+      setTimeout(() => c.remove(), 4000);
+    }, i * 20);
+  }
+}
+
+// Auto confetti on load
+setTimeout(explodeConfetti, 500);
+
+// ===== ASMAUL HUSNA =====
+const asmaulData = [
+  { arabic: "الرَّحْمَنُ", name: "Ar-Rahman", meaning: "Yang Maha Pengasih", doa: "Ya Allah Ar-Rahman, curahkan kasih sayang-Mu yang tak terbatas untuk Marsya. Berkahi setiap langkah hidupnya dengan cinta-Mu. Aamiin 🤲" },
+  { arabic: "الحَفِيظُ", name: "Al-Hafidz", meaning: "Yang Maha Memelihara", doa: "Ya Allah Al-Hafidz, jaga dan lindungi Marsya dari segala keburukan dan bahaya, di manapun ia berada. Aamiin 🤲" },
+  { arabic: "الرَّزَّاقُ", name: "Ar-Razzaq", meaning: "Yang Maha Pemberi Rezeki", doa: "Ya Allah Ar-Razzaq, lapangkan rezeki Marsya, berkahi usahanya, dan cukupkan segala kebutuhannya. Aamiin 🤲" },
+  { arabic: "الهَادِي", name: "Al-Hadi", meaning: "Yang Maha Pemberi Petunjuk", doa: "Ya Allah Al-Hadi, tunjukkan Marsya jalan yang lurus, jauhkan dari kesesatan, dan tetapkan hatinya dalam keimanan. Aamiin 🤲" },
+  { arabic: "اللَّطِيفُ", name: "Al-Lathif", meaning: "Yang Maha Lembut", doa: "Ya Allah Al-Lathif, lembutkan setiap ujian yang Marsya hadapi, dan gantikan setiap kesulitannya dengan kemudahan. Aamiin 🤲" },
+];
+let asmaulIdx = 0;
+let asmaulRevealed = 0;
+
+function loadAsmaul(idx) {
+  const d = asmaulData[idx];
+  const card = document.getElementById('asmaulCard');
+  card.classList.remove('revealed');
+  document.getElementById('asmaulArabic').textContent = d.arabic;
+  document.getElementById('asmaulName').textContent = d.name;
+  document.getElementById('asmaulMeaning').textContent = d.meaning;
+  document.getElementById('asmaulDoa').textContent = '';
+  document.getElementById('asmaulHint').textContent = '👆 Klik kartu di atas untuk membuka doa';
+}
+
+function revealAsmaul() {
+  const card = document.getElementById('asmaulCard');
+  if (card.classList.contains('revealed')) return;
+  card.classList.add('revealed');
+  document.getElementById('asmaulDoa').textContent = asmaulData[asmaulIdx].doa;
+  document.getElementById('asmaulHint').textContent = '✅ Doa terbuka! Klik "Kartu Berikutnya" →';
+  asmaulRevealed++;
+  document.getElementById('asmaulProgress').textContent = `${asmaulRevealed} / 5 kartu dibuka`;
+  if (asmaulRevealed === asmaulData.length) {
+    setTimeout(() => { document.getElementById('celebrateOverlay').classList.add('show'); explodeConfetti(); }, 600);
+  }
+}
+
+function nextAsmaul() {
+  asmaulIdx = (asmaulIdx + 1) % asmaulData.length;
+  loadAsmaul(asmaulIdx);
+}
+
+loadAsmaul(0);
+
+// ===== ZIKIR COUNTER =====
+const zikirList = [
+  { arabic: "سُبْحَانَ اللّٰهِ", latin: "Subhanallah", arti: '"Maha Suci Allah"', target: 33 },
+  { arabic: "اَلْحَمْدُ لِلّٰهِ", latin: "Alhamdulillah", arti: '"Segala Puji bagi Allah"', target: 33 },
+  { arabic: "اَللّٰهُ أَكْبَرُ", latin: "Allahu Akbar", arti: '"Allah Maha Besar"', target: 33 },
+];
+let zikirIdx = 0;
+let zikirCount = 0;
+
+function initZikir() {
+  const tabs = document.getElementById('zikirTabs');
+  zikirList.forEach((z, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'zikir-tab' + (i === 0 ? ' active' : '');
+    btn.textContent = z.latin;
+    btn.onclick = () => switchZikir(i);
+    tabs.appendChild(btn);
+  });
+}
+
+function switchZikir(idx) {
+  zikirIdx = idx;
+  zikirCount = 0;
+  const z = zikirList[idx];
+  document.getElementById('zikirArabic').textContent = z.arabic;
+  document.getElementById('zikirLatin').textContent = z.latin;
+  document.getElementById('zikirArti').textContent = z.arti;
+  document.getElementById('counterTarget').textContent = `Target: ${z.target}x`;
+  document.getElementById('counterNum').textContent = '0';
+  document.getElementById('progressFill').style.width = '0%';
+  document.getElementById('completeMsg').classList.remove('show');
+  document.querySelectorAll('.zikir-tab').forEach((t, i) => t.classList.toggle('active', i === idx));
+}
+
+function hitCounter() {
+  const z = zikirList[zikirIdx];
+  if (zikirCount >= z.target) return;
+  zikirCount++;
+  document.getElementById('counterNum').textContent = zikirCount;
+  const pct = (zikirCount / z.target) * 100;
+  document.getElementById('progressFill').style.width = pct + '%';
+  const circle = document.getElementById('counterCircle');
+  circle.classList.remove('pulse');
+  void circle.offsetWidth;
+  circle.classList.add('pulse');
+  if (zikirCount === z.target) {
+    document.getElementById('completeMsg').classList.add('show');
+    explodeConfetti();
+  }
+}
+
+function resetCounter() {
+  zikirCount = 0;
+  document.getElementById('counterNum').textContent = '0';
+  document.getElementById('progressFill').style.width = '0%';
+  document.getElementById('completeMsg').classList.remove('show');
+}
+
+initZikir();
+
+// ===== EMOJI SEND (removed) =====
+
+// ===== CLOSE CELEBRATE =====
+function closeCelebrate() {
+  document.getElementById('celebrateOverlay').classList.remove('show');
+}
+
+// ===== DOA CARDS =====
+const doaList = [
+  { emoji: "🌙", doa: "Semoga panjang umur dalam kebaikan & ketaatan" },
+  { emoji: "💪", doa: "Semoga selalu sehat & kuat lahir dan batin" },
+  { emoji: "📖", doa: "Semoga ilmu dan imanmu terus bertambah" },
+  { emoji: "🌸", doa: "Semoga menjadi wanita sholihah yang dicintai Allah" },
+  { emoji: "🌈", doa: "Semoga semua urusanmu dimudahkan oleh Allah" },
+];
+
+let clickedDoa = 0;
+
+function initCandles() {
+  const row = document.getElementById('candlesRow');
+  doaList.forEach((item, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'candle-btn';
+    btn.textContent = item.emoji;
+    btn.title = 'Klik untuk membuka doa!';
+    btn.onclick = function() {
+      if (this.classList.contains('blown')) return;
+      this.classList.add('blown');
+      this.style.transform = 'scale(1.3)';
+      this.style.filter = 'drop-shadow(0 0 12px gold)';
+      clickedDoa++;
+      document.getElementById('candleMsg').textContent = item.doa + ' 🤲 Aamiin!';
+      if (clickedDoa === doaList.length) {
+        setTimeout(() => {
+          document.getElementById('celebrateOverlay').classList.add('show');
+          explodeConfetti();
+        }, 500);
+      }
+    };
+    row.appendChild(btn);
+  });
+}
+
+initCandles();
+</script>
+</body>
+</html>
